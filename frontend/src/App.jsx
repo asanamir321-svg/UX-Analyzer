@@ -1,11 +1,24 @@
-
+import { checkBackend } from './api'
 import { useState } from 'react'
+import Scanner from './Scanner'
+import Results from './Results'
+import Redesign from './Redesign'
+import Editor from './Editor'
 import './App.css'
 
 function App() {
   const [url, setUrl] = useState('')
   const [activePage, setActivePage] = useState('Dashboard')
   const [error, setError] = useState('')
+  const [selectedDesign, setSelectedDesign] = useState('minimal')
+  const testBackend = async () => {
+  try {
+    const result = await checkBackend()
+    alert("Backend Connected: " + result.status)
+  } catch {
+    alert("Backend connection failed")
+  }
+}
 
   const navigation = [
     { name: 'Dashboard', icon: '▦' },
@@ -29,10 +42,14 @@ function App() {
     try {
       const parsedUrl = new URL(websiteUrl)
 
-      if (!['http:', 'https:'].includes(parsedUrl.protocol)) {
+      if (
+        !['http:', 'https:'].includes(parsedUrl.protocol) ||
+        !parsedUrl.hostname.includes('.')
+      ) {
         throw new Error()
       }
 
+      setUrl(websiteUrl)
       setError('')
       setActivePage('Analyze Website')
     } catch {
@@ -83,11 +100,16 @@ function App() {
             <span className="slash">/</span>
             <strong>{activePage}</strong>
           </div>
+
           <span className="demo-badge">DEMO WORKSPACE</span>
         </header>
 
         {activePage === 'Dashboard' ? (
+
           <div className="dashboard">
+            <button onClick={testBackend}>
+  Test Backend Connection
+</button>
 
             <section className="welcome-banner">
               <div className="welcome-text">
@@ -118,6 +140,7 @@ function App() {
               <div className="url-input-row">
                 <div className="url-input">
                   <span>↗</span>
+
                   <input
                     id="website-url"
                     type="text"
@@ -147,9 +170,11 @@ function App() {
                 <p className="url-hint">
                   ⓘ &nbsp; Enter a public website address.
                   For this demo: &nbsp;
+
                   <button onClick={() => setUrl('https://example.com')}>
                     Use sample URL
                   </button>
+
                   <button onClick={() => setUrl('invalid-url')}>
                     Use invalid URL
                   </button>
@@ -161,6 +186,7 @@ function App() {
               <h2>What you can do</h2>
 
               <div className="feature-grid">
+
                 <div className="feature-card">
                   <div className="feature-icon">⌗</div>
                   <h3>UX Analysis</h3>
@@ -186,6 +212,7 @@ function App() {
                     directions.
                   </p>
                 </div>
+
               </div>
             </section>
 
@@ -193,6 +220,7 @@ function App() {
               <h2>How it works</h2>
 
               <div className="steps-card">
+
                 <div className="step">
                   <span className="step-number">01</span>
                   <div>
@@ -216,11 +244,50 @@ function App() {
                     <p>Compare and customize a direction.</p>
                   </div>
                 </div>
+
               </div>
             </section>
 
           </div>
+
+        ) : activePage === 'Analyze Website' ? (
+
+          <Scanner
+            url={url}
+            onBack={() => setActivePage('Dashboard')}
+            onViewResults={() => setActivePage('Analysis Results')}
+          />
+
+        ) : activePage === 'Analysis Results' ? (
+
+          <Results
+            onBack={() => setActivePage('Dashboard')}
+            onRedesign={() => setActivePage('Redesign')}
+          />
+
+               ) : activePage === 'Redesign' ? (
+
+          <Redesign
+            onBack={() => setActivePage('Analysis Results')}
+            onSelect={(design) => {
+              setSelectedDesign(
+                typeof design === 'string'
+                  ? design
+                  : design?.name || design?.id || 'minimal'
+              )
+              setActivePage('Redesign Editor')
+            }}
+          />
+
+        ) : activePage === 'Redesign Editor' ? (
+
+          <Editor
+            design={selectedDesign}
+            onBack={() => setActivePage('Redesign')}
+          />
+
         ) : (
+
           <div className="placeholder-page">
             <h1>{activePage}</h1>
             <p>This section will be developed in the next step.</p>
@@ -228,6 +295,7 @@ function App() {
               Back to Dashboard
             </button>
           </div>
+
         )}
 
       </main>

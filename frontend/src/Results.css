@@ -1,0 +1,287 @@
+
+.results-page {
+  padding: 32px 36px;
+  max-width: 1400px;
+  margin: auto;
+}
+
+.results-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.results-label {
+  color: #2563eb;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.results-heading h1 {
+  font-size: 30px;
+  margin: 9px 0;
+  color: #172033;
+}
+
+.results-heading p {
+  color: #7b8493;
+  font-size: 13px;
+}
+
+.results-back {
+  background: white;
+  border: 1px solid #e1e5ed;
+  padding: 11px 16px;
+  border-radius: 8px;
+  color: #465064;
+  cursor: pointer;
+}
+
+.sample-notice {
+  background: #eff6ff;
+  color: #315b9d;
+  border: 1px solid #dbeafe;
+  border-radius: 9px;
+  padding: 13px 16px;
+  font-size: 12px;
+  margin-bottom: 20px;
+}
+
+.score-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.score-card,
+.issues-card,
+.recommendations-card {
+  background: white;
+  border: 1px solid #e5eaf1;
+  border-radius: 13px;
+  padding: 22px;
+}
+
+.score-card > p {
+  font-size: 13px;
+  color: #64748b;
+  font-weight: 600;
+}
+
+.score-number {
+  margin: 17px 0;
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+}
+
+.score-number strong {
+  font-size: 34px;
+  color: #172033;
+}
+
+.score-number span {
+  color: #8992a2;
+  font-size: 13px;
+}
+
+.score-track {
+  height: 8px;
+  border-radius: 10px;
+  background: #edf0f5;
+  overflow: hidden;
+}
+
+.score-fill {
+  height: 100%;
+  border-radius: 10px;
+}
+
+.score-caption {
+  display: block;
+  margin-top: 12px;
+  font-size: 11px;
+  color: #8992a2;
+}
+
+.issues-card,
+.recommendations-card {
+  margin-bottom: 20px;
+}
+
+.results-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.results-section-heading h2 {
+  font-size: 18px;
+  color: #172033;
+}
+
+.results-section-heading p {
+  font-size: 12px;
+  color: #8992a2;
+  margin-top: 6px;
+}
+
+.issue-count {
+  background: #eff3ff;
+  color: #2563eb;
+  padding: 7px 11px;
+  border-radius: 6px;
+  font-size: 11px;
+}
+
+.issues-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.issue-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 17px 0;
+  border-top: 1px solid #edf0f5;
+}
+
+.issue-number {
+  width: 32px;
+  height: 32px;
+  background: #f1f5f9;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.issue-details {
+  flex: 1;
+}
+
+.issue-details h3 {
+  font-size: 13px;
+  color: #172033;
+  margin-bottom: 5px;
+}
+
+.issue-details p {
+  color: #8992a2;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.severity {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 6px 9px;
+  border-radius: 5px;
+}
+
+.severity.high {
+  background: #fff0f0;
+  color: #dc4444;
+}
+
+.severity.medium {
+  background: #fff7e8;
+  color: #c18419;
+}
+
+.severity.low {
+  background: #eff6ff;
+  color: #3974c9;
+}
+
+.recommendation-icon {
+  font-size: 25px;
+  color: #2563eb;
+}
+
+.recommendation-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.recommendation-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.recommendation-item span {
+  color: #16a36a;
+  background: #eaf8f1;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+.recommendation-item p {
+  color: #465064;
+  font-size: 12px;
+}
+
+.redesign-button {
+  margin-top: 25px;
+  padding: 13px 20px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@media (max-width: 850px) {
+  .score-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .results-page {
+    padding: 22px 12px;
+  }
+
+  .results-heading {
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .results-heading h1 {
+    font-size: 24px;
+  }
+
+  .results-back {
+    font-size: 11px;
+  }
+
+  .score-card,
+  .issues-card,
+  .recommendations-card {
+    padding: 16px;
+  }
+
+  .issue-item {
+    flex-wrap: wrap;
+  }
+
+  .severity {
+    margin-left: 46px;
+  }
+}
