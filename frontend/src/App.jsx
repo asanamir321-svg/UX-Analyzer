@@ -1,4 +1,4 @@
-import { checkBackend } from './api'
+
 import { useState } from 'react'
 import Scanner from './Scanner'
 import Results from './Results'
@@ -11,14 +11,10 @@ function App() {
   const [activePage, setActivePage] = useState('Dashboard')
   const [error, setError] = useState('')
   const [selectedDesign, setSelectedDesign] = useState('minimal')
-  const testBackend = async () => {
-  try {
-    const result = await checkBackend()
-    alert("Backend Connected: " + result.status)
-  } catch {
-    alert("Backend connection failed")
-  }
-}
+  const [selectedPage, setSelectedPage] = useState(null)
+  const [scannedPages, setScannedPages] = useState([])
+  const [skippedPages, setSkippedPages] = useState(0)
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false)
 
   const navigation = [
     { name: 'Dashboard', icon: '▦' },
@@ -50,6 +46,9 @@ function App() {
       }
 
       setUrl(websiteUrl)
+      setScannedPages([])
+      setSkippedPages(0)
+      setSelectedPage(null)
       setError('')
       setActivePage('Analyze Website')
     } catch {
@@ -58,12 +57,24 @@ function App() {
   }
 
   return (
-    <div className="app-container">
+    <div className={`app-container ${sidebarCollapsed ? 'sidebar-collapsed' : ''}`}>
 
+      {/* SIDEBAR */}
       <aside className="sidebar">
+
         <div className="brand">
           <div className="brand-icon">⌗</div>
+
           <h2>UX Analyzer</h2>
+
+          <button
+            className="sidebar-toggle"
+            onClick={() => setSidebarCollapsed(!sidebarCollapsed)}
+            title={sidebarCollapsed ? 'Expand sidebar' : 'Minimize sidebar'}
+            aria-label={sidebarCollapsed ? 'Expand sidebar' : 'Minimize sidebar'}
+          >
+            {sidebarCollapsed ? '»' : '«'}
+          </button>
         </div>
 
         <p className="nav-heading">WORKSPACE</p>
@@ -72,26 +83,52 @@ function App() {
           {navigation.map((item) => (
             <button
               key={item.name}
+              title={sidebarCollapsed ? item.name : ''}
               className={`nav-item ${
                 activePage === item.name ? 'active' : ''
               }`}
-              onClick={() => setActivePage(item.name)}
+              onClick={() => {
+                if (item.name === 'Analysis Results' && !selectedPage) {
+                  return
+                }
+
+                if (item.name === 'Redesign' && !selectedPage) {
+                  return
+                }
+
+                setActivePage(item.name)
+              }}
             >
               <span className="nav-icon">{item.icon}</span>
-              {item.name}
+              <span className="nav-label">{item.name}</span>
             </button>
           ))}
         </nav>
 
+        {/* UPLOAD SCREENSHOT NAVIGATION */}
+        <button
+          className={`nav-item sidebar-upload-button ${
+            activePage === 'Upload Screenshot' ? 'active' : ''
+          }`}
+          title="Upload Screenshot"
+          onClick={() => setActivePage('Upload Screenshot')}
+        >
+          <span className="nav-icon">⇧</span>
+          <span className="nav-label">Upload Screenshot</span>
+        </button>
+
         <div className="sidebar-bottom">
-          <p>ⓘ &nbsp; Help</p>
+          <p>ⓘ &nbsp; <span>Help</span></p>
+
           <div className="version">
             <span>UX Analyzer</span>
             <span>v1.0</span>
           </div>
         </div>
+
       </aside>
 
+      {/* MAIN CONTENT */}
       <main className="main-content">
 
         <header className="topbar">
@@ -104,17 +141,20 @@ function App() {
           <span className="demo-badge">DEMO WORKSPACE</span>
         </header>
 
+        {/* DASHBOARD */}
         {activePage === 'Dashboard' ? (
 
           <div className="dashboard">
-            <button onClick={testBackend}>
-  Test Backend Connection
-</button>
 
             <section className="welcome-banner">
               <div className="welcome-text">
                 <span className="eyebrow">WELCOME TO UX ANALYZER</span>
-                <h1>Improve Your<br />Website Experience</h1>
+
+                <h1>
+                  Improve Your<br />
+                  Website Experience
+                </h1>
+
                 <p>
                   Analyze your website and discover opportunities
                   to improve its user experience.
@@ -124,11 +164,13 @@ function App() {
               <div className="welcome-art">
                 <div className="art-window">
                   <div className="art-chart">⌁</div>
+
                   <div className="art-lines">
                     <span></span>
                     <span></span>
                     <span></span>
                   </div>
+
                   <div className="art-check">✓</div>
                 </div>
               </div>
@@ -138,7 +180,7 @@ function App() {
               <label htmlFor="website-url">Enter Website URL</label>
 
               <div className="url-input-row">
-                <div className="url-input">
+               <label className="url-input" htmlFor="website-url">
                   <span>↗</span>
 
                   <input
@@ -154,7 +196,7 @@ function App() {
                       if (e.key === 'Enter') analyzeWebsite()
                     }}
                   />
-                </div>
+                </label>
 
                 <button
                   className="analyze-button"
@@ -252,22 +294,37 @@ function App() {
 
         ) : activePage === 'Analyze Website' ? (
 
+          /* WEBSITE SCANNER */
           <Scanner
             url={url}
+            selectedPage={selectedPage}
+            pages={scannedPages}
+            setPages={setScannedPages}
+            skippedPages={skippedPages}
+            setSkippedPages={setSkippedPages}
+            onSelectPage={setSelectedPage}
             onBack={() => setActivePage('Dashboard')}
-            onViewResults={() => setActivePage('Analysis Results')}
+            onViewResults={() => {
+              if (selectedPage) {
+                setActivePage('Analysis Results')
+              }
+            }}
           />
 
         ) : activePage === 'Analysis Results' ? (
 
+          /* ANALYSIS RESULTS */
           <Results
-            onBack={() => setActivePage('Dashboard')}
+            selectedPage={selectedPage}
+            onBack={() => setActivePage('Analyze Website')}
             onRedesign={() => setActivePage('Redesign')}
           />
 
-               ) : activePage === 'Redesign' ? (
+        ) : activePage === 'Redesign' ? (
 
+          /* REDESIGN TEMPLATES */
           <Redesign
+            selectedPage={selectedPage}
             onBack={() => setActivePage('Analysis Results')}
             onSelect={(design) => {
               setSelectedDesign(
@@ -275,22 +332,75 @@ function App() {
                   ? design
                   : design?.name || design?.id || 'minimal'
               )
+
               setActivePage('Redesign Editor')
             }}
           />
 
         ) : activePage === 'Redesign Editor' ? (
 
+          /* REDESIGN EDITOR */
           <Editor
             design={selectedDesign}
+            selectedPage={selectedPage}
             onBack={() => setActivePage('Redesign')}
           />
 
+        ) : activePage === 'Upload Screenshot' ? (
+
+          /* UPLOAD SCREENSHOT PAGE */
+          <div className="upload-page">
+
+            <div className="upload-page-heading">
+              <span className="eyebrow">WEBSITE ANALYSIS</span>
+
+              <h1>Upload Screenshot</h1>
+
+              <p>
+                Upload a screenshot of your website to begin UX analysis.
+              </p>
+            </div>
+
+            <div className="upload-card">
+
+              <div className="upload-dropzone">
+
+                <div className="upload-large-icon">
+                  ⇧
+                </div>
+
+                <h2>Upload your website screenshot</h2>
+
+                <p>
+                  Drag and drop your screenshot here, or browse
+                  files from your computer.
+                </p>
+
+                <button
+                  className="upload-browse-button"
+                  disabled
+                >
+                  Browse Files
+                </button>
+
+                <span className="upload-formats">
+                  Supported formats: PNG, JPG, JPEG, WebP
+                </span>
+
+              </div>
+
+            </div>
+
+          </div>
+
         ) : (
 
+          /* OTHER PAGES */
           <div className="placeholder-page">
             <h1>{activePage}</h1>
+
             <p>This section will be developed in the next step.</p>
+
             <button onClick={() => setActivePage('Dashboard')}>
               Back to Dashboard
             </button>

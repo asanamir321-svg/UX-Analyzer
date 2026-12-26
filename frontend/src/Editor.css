@@ -54,3 +54,109 @@
  .canvas-viewport.mobile{justify-content:flex-start;min-height:850px;padding:8px}
  .canvas-viewport.mobile .free-canvas{flex:0 0 390px}
 }
+
+.comparison-heading {
+  margin-bottom: 18px;
+}
+
+.comparison-heading h2 {
+  margin-bottom: 6px;
+}
+
+.comparison-heading p {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.comparison-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  align-items: start;
+}
+
+.original-preview,
+.redesigned-preview {
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.original-preview h3,
+.redesigned-preview h3 {
+  margin: 0 0 14px;
+  font-size: 15px;
+}
+
+.original-screenshot {
+  width: 100%;
+  height: 600px;
+  overflow: auto;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #f8fafc;
+}
+
+.original-screenshot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.original-screenshot.mobile {
+  width: min(100%, 390px);
+  margin: auto;
+}
+
+
+.comparison-layout .redesigned-preview {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.comparison-layout .redesigned-preview .canvas-viewport {
+  width: 100%;
+  height: 520px;
+  overflow: hidden;
+  display: block;
+}
+
+.comparison-layout .redesigned-preview .free-canvas {
+  transform: scale(0.46);
+  transform-origin: top left;
+}
+
+.comparison-layout .redesigned-preview .canvas-viewport.mobile {
+  height: 600px;
+}
+
+.comparison-layout .redesigned-preview .canvas-viewport.mobile .free-canvas {
+  transform: scale(0.85);
+}
+
+@media (max-width: 900px) {
+  .comparison-layout .redesigned-preview .free-canvas {
+    transform: scale(0.65);
+  }
+}
+
+
+@media (max-width: 900px) {
+  .comparison-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Editor alignment grid */
+
+.free-canvas.show-grid {
+  background-image:
+    linear-gradient(to right, rgba(100, 116, 139, 0.18) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(100, 116, 139, 0.18) 1px, transparent 1px) !important;
+
+  background-size: 20px 20px;
+  background-position: 0 0;
+}

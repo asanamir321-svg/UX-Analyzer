@@ -1,7 +1,7 @@
 
 import './Redesign.css'
 
-function Redesign({ onSelect, onBack }) {
+function Redesign({ selectedPage, onSelect, onBack }) {
   const designs = [
     {
       id: 'minimal',
@@ -35,6 +35,24 @@ function Redesign({ onSelect, onBack }) {
 
         <button className="redesign-back" onClick={onBack}>
           ← Analysis Results
+        </button>
+      </div>
+
+      {/* AI Template Banner */}
+      <div className="ai-template-banner">
+        <div>
+          <span>✧ AI POWERED REDESIGN</span>
+          <h2>Want a smarter website design?</h2>
+          <p>
+            Generate a fresh template based on your website UX analysis.
+          </p>
+        </div>
+
+        <button
+          className="ai-template-button"
+          onClick={() => alert('AI Template Generation - Coming Soon!')}
+        >
+          ✧ Get AI Template →
         </button>
       </div>
 
